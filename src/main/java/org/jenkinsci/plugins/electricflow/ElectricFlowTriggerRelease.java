@@ -218,7 +218,7 @@ public class ElectricFlowTriggerRelease extends Recorder implements SimpleBuildS
             if (runAndWaitOption != null) {
                 int checkInterval = runAndWaitOption.getCheckInterval();
 
-                logger.println("Waiting till CloudBees CD pipeline is completed, checking every "
+                logger.println("Waiting till Cloudbees CD pipeline is completed, checking every "
                         + checkInterval
                         + " seconds");
 
@@ -415,7 +415,7 @@ public class ElectricFlowTriggerRelease extends Recorder implements SimpleBuildS
                 + "/release/"
                 + releaseId;
         String releaseUrl = efClient.getElectricFlowUrl() + "/flow/#release-kanban/" + releaseId;
-        String summaryText = "<h3>CloudBees CD Trigger Release</h3>"
+        String summaryText = "<h3>Cloudbees CD Trigger Release</h3>"
                 + "<table cellspacing=\"2\" cellpadding=\"4\"> \n"
                 + "  <tr>\n"
                 + "    <td>Release Name:</td>\n"
@@ -691,7 +691,7 @@ public class ElectricFlowTriggerRelease extends Recorder implements SimpleBuildS
                 } else {
                     selectItemValidationWrapper = new SelectItemValidationWrapper(
                             FieldValidationStatus.ERROR,
-                            "Error when fetching set of deploy parameters. Connection to CloudBees CD Server Failed. Please fix connection information and reload this page.",
+                            "Error when fetching set of deploy parameters. Connection to Cloudbees CD Server Failed. Please fix connection information and reload this page.",
                             "{}");
                 }
                 m.add(selectItemValidationWrapper.getJsonStr());
@@ -773,7 +773,7 @@ public class ElectricFlowTriggerRelease extends Recorder implements SimpleBuildS
                 } else {
                     selectItemValidationWrapper = new SelectItemValidationWrapper(
                             FieldValidationStatus.ERROR,
-                            "Error when fetching set of deploy parameters. Connection to CloudBees CD Server Failed. Please fix connection information and reload this page.",
+                            "Error when fetching set of deploy parameters. Connection to Cloudbees CD Server Failed. Please fix connection information and reload this page.",
                             "{}");
                 }
                 m.add(selectItemValidationWrapper.getJsonStr());
@@ -893,7 +893,7 @@ public class ElectricFlowTriggerRelease extends Recorder implements SimpleBuildS
 
         @Override
         public String getDisplayName() {
-            return "CloudBees CD - Trigger Release";
+            return "Cloudbees CD - Trigger Release";
         }
 
         @Override

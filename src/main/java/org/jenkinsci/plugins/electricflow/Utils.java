@@ -159,11 +159,11 @@ public class Utils {
                     .testConnection();
         } catch (Exception e) {
             log.error(
-                    "Connection to CloudBees CD Server Failed. Please fix connection information and reload this page. Error message: "
+                    "Connection to Cloudbees CD Server Failed. Please fix connection information and reload this page. Error message: "
                             + e.getMessage(),
                     e);
             return FormValidation.error(
-                    "Connection to CloudBees CD Server Failed. Please fix connection information and reload this page. Error message: "
+                    "Connection to Cloudbees CD Server Failed. Please fix connection information and reload this page. Error message: "
                             + e.getMessage());
         }
 

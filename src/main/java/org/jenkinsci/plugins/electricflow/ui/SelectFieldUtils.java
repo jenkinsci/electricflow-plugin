@@ -20,7 +20,7 @@ public class SelectFieldUtils {
     public static ListBoxModel getListBoxModelOnWrongConf(String displayValue) {
         SelectItemValidationWrapper selectItemValidationWrapper = new SelectItemValidationWrapper(
                 FieldValidationStatus.ERROR,
-                "Connection to CloudBees CD Server Failed. Please fix connection information and reload this page.",
+                "Connection to Cloudbees CD Server Failed. Please fix connection information and reload this page.",
                 "");
 
         ListBoxModel m = new ListBoxModel();

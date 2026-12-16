@@ -122,8 +122,8 @@ public class ElectricFlowPipelinePublisher extends Recorder implements SimpleBui
             env = new EnvReplacer(run, taskListener);
             efClient = ElectricFlowClientFactory.getElectricFlowClient(configuration, overrideCredential, run, env);
         } catch (Exception e) {
-            logger.println("Cannot create CloudBees CD client. Error: " + e.getMessage());
-            log.error("Cannot create CloudBees CD client. Error: " + e.getMessage(), e);
+            logger.println("Cannot create Cloudbees CD client. Error: " + e.getMessage());
+            log.error("Cannot create Cloudbees CD client. Error: " + e.getMessage(), e);
 
             return Result.FAILURE;
         }
@@ -238,7 +238,7 @@ public class ElectricFlowPipelinePublisher extends Recorder implements SimpleBui
             if (runAndWaitOption != null) {
                 int checkInterval = runAndWaitOption.getCheckInterval();
 
-                logger.println("Waiting till CloudBees CD pipeline is completed, checking every "
+                logger.println("Waiting till Cloudbees CD pipeline is completed, checking every "
                         + checkInterval
                         + " seconds");
 
@@ -455,7 +455,7 @@ public class ElectricFlowPipelinePublisher extends Recorder implements SimpleBui
         String stageOptionTxt =
                 Objects.toString(stageOption, "").isEmpty() ? "Not provided (runAllStages by default)" : stageOption;
 
-        String summaryText = "<h3>CloudBees CD Run Pipeline</h3>"
+        String summaryText = "<h3>Cloudbees CD Run Pipeline</h3>"
                 + "<table cellspacing=\"2\" cellpadding=\"4\"> \n"
                 + "  <tr>\n"
                 + "    <td>Pipeline URL:</td>\n"
@@ -749,7 +749,7 @@ public class ElectricFlowPipelinePublisher extends Recorder implements SimpleBui
                 } else {
                     selectItemValidationWrapper = new SelectItemValidationWrapper(
                             FieldValidationStatus.ERROR,
-                            "Error when fetching set of pipeline parameters. Connection to CloudBees CD Server Failed. Please fix connection information and reload this page.",
+                            "Error when fetching set of pipeline parameters. Connection to Cloudbees CD Server Failed. Please fix connection information and reload this page.",
                             "{}");
                 }
                 m.add(selectItemValidationWrapper.getJsonStr());
@@ -824,7 +824,7 @@ public class ElectricFlowPipelinePublisher extends Recorder implements SimpleBui
                 } else {
                     selectItemValidationWrapper = new SelectItemValidationWrapper(
                             FieldValidationStatus.ERROR,
-                            "Error when fetching stages to run. Connection to CloudBees CD Server Failed. Please fix connection information and reload this page.",
+                            "Error when fetching stages to run. Connection to Cloudbees CD Server Failed. Please fix connection information and reload this page.",
                             "{}");
                 }
                 m.add(selectItemValidationWrapper.getJsonStr());
@@ -892,7 +892,7 @@ public class ElectricFlowPipelinePublisher extends Recorder implements SimpleBui
          */
         @Override
         public String getDisplayName() {
-            return "CloudBees CD - Run Pipeline";
+            return "Cloudbees CD - Run Pipeline";
         }
 
         @Override

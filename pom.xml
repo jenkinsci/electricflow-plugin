@@ -12,8 +12,8 @@
   <artifactId>electricflow</artifactId>
   <version>${revision}${changelist}</version>
   <packaging>hpi</packaging>
-  <name>CloudBees CD</name>
-  <description>Integrate features and APIs and from CloudBees CD/RO directly with Jenkins.</description>
+  <name>Cloudbees CD</name>
+  <description>Integrate features and APIs and from Cloudbees CD/RO directly with Jenkins.</description>
   <url>https://github.com/jenkinsci/${project.artifactId}-plugin</url>
 
   <licenses>
@@ -26,7 +26,7 @@
   <developers>
     <developer>
       <id>efpluginsdev</id>
-      <name>CloudBees CD Plugin Team</name>
+      <name>Cloudbees CD Plugin Team</name>
       <email>flowpluginteam@cloudbees.com</email>
     </developer>
   </developers>

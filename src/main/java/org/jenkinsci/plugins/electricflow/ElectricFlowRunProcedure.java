@@ -128,7 +128,7 @@ public class ElectricFlowRunProcedure extends Recorder implements SimpleBuildSte
                 int checkInterval = runAndWaitOption.getCheckInterval();
 
                 logger.println(
-                        "Waiting till CloudBees CD job is completed, checking every " + checkInterval + " seconds");
+                        "Waiting till Cloudbees CD job is completed, checking every " + checkInterval + " seconds");
 
                 String jobId = JSONObject.fromObject(result).getString("jobId");
                 GetJobStatusResponseData responseData;
@@ -252,7 +252,7 @@ public class ElectricFlowRunProcedure extends Recorder implements SimpleBuildSte
         String procedureName = args.get("procedureName");
         String jobId = JSONObject.fromObject(result).getString("jobId");
         String jobUrl = configuration.getElectricFlowUrl() + "/commander/link/jobDetails/jobs/" + jobId;
-        String summaryText = "<h3>CloudBees CD Run Procedure</h3>"
+        String summaryText = "<h3>Cloudbees CD Run Procedure</h3>"
                 + "<table cellspacing=\"2\" cellpadding=\"4\"> \n"
                 + "  <tr>\n"
                 + "    <td>Procedure Name:</td>\n"
@@ -491,7 +491,7 @@ public class ElectricFlowRunProcedure extends Recorder implements SimpleBuildSte
                 } else {
                     selectItemValidationWrapper = new SelectItemValidationWrapper(
                             FieldValidationStatus.ERROR,
-                            "Error when fetching set of procedure parameters. Connection to CloudBees CD Server Failed. Please fix connection information and reload this page.",
+                            "Error when fetching set of procedure parameters. Connection to Cloudbees CD Server Failed. Please fix connection information and reload this page.",
                             "{}");
                 }
                 m.add(selectItemValidationWrapper.getJsonStr());
@@ -501,7 +501,7 @@ public class ElectricFlowRunProcedure extends Recorder implements SimpleBuildSte
 
         @Override
         public String getDisplayName() {
-            return "CloudBees CD - Run Procedure";
+            return "Cloudbees CD - Run Procedure";
         }
 
         @Override

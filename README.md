@@ -1,6 +1,6 @@
-# CloudBees CD/RO plugin
+# Cloudbees CD/RO plugin
 
-CloudBees Continuous Deployment and Release Orchestration (CD/RO), formerly CloudBees CD, is 
+Cloudbees Continuous Deployment and Release Orchestration (CD/RO), formerly Cloudbees CD, is 
 an enterprise-grade DevOps release automation platform that simplifies 
 provisioning, building, and releasing multi-tiered applications. 
 Our model-driven approach for managing environments and applications 
@@ -10,17 +10,17 @@ and auditable way.
 
 # Plugin overview
 
-The CloudBees CD plugin allows you to integrate CloudBees CD/RO features and APIs directly in your Jenkins instances. From running pipelines that compile your applications to deploying them, the CloudBees CD plugin helps reduce the inherent complexity of continuous deployment and release orchestration. For more information on the capabilities of this plugin, refer to [Plugin features](#plugin-features). 
+The Cloudbees CD plugin allows you to integrate Cloudbees CD/RO features and APIs directly in your Jenkins instances. From running pipelines that compile your applications to deploying them, the Cloudbees CD plugin helps reduce the inherent complexity of continuous deployment and release orchestration. For more information on the capabilities of this plugin, refer to [Plugin features](#plugin-features). 
 
-# CloudBees CD/RO version dependencies
+# Cloudbees CD/RO version dependencies
 
-Starting with CloudBees CD/RO v2023.02.0, you must upgrade to CloudBees CD plugin v1.1.30 or later. Failure to do so will result in failed plugin procedures. Plugin versions v1.1.30 or later are backwards compatible with previous CloudBees CD/RO releases.
+Starting with Cloudbees CD/RO v2023.02.0, you must upgrade to Cloudbees CD plugin v1.1.30 or later. Failure to do so will result in failed plugin procedures. Plugin versions v1.1.30 or later are backwards compatible with previous Cloudbees CD/RO releases.
 
 # Plugin features
 
-The CloudBees CD plugin integrates the following features into your Jenkins instances to interact with CloudBees CD/RO:
--   [Connect to your CloudBees CD server](#connecting-to-your-cloudbees-cd-server)
--   [Call CloudBees CD REST APIs](#calling-cloudbees-cd-rest-api)  
+The Cloudbees CD plugin integrates the following features into your Jenkins instances to interact with Cloudbees CD/RO:
+-   [Connect to your Cloudbees CD server](#connecting-to-your-cloudbees-cd-server)
+-   [Call Cloudbees CD REST APIs](#calling-cloudbees-cd-rest-api)  
 -   [Create applications from deployment packages](#creating-and-deploying-applications-from-deployment-packages-to-cloudbees-cd) 
 -   [Deploy applications](#deploying-applications-using-cloudbees-cd)
 -   [Publish artifacts](#publishing-artifacts-to-cloudbees-cd)
@@ -28,45 +28,45 @@ The CloudBees CD plugin integrates the following features into your Jenkins inst
 -   [Run procedures](#running-procedures-in-cloudbees-cd)
 -   [Trigger releases](#triggering-releases-in-cloudbees-cd)
 
-# Connecting to your CloudBees CD server
+# Connecting to your Cloudbees CD server
 
-To use and integrate with CloudBees CD/RO, you must
-create a connection configuration in Jenkins to store your CloudBees CD/RO server information. Depending on the number of servers or environments you are integrating, you can create one or multiple connection configurations to connect with and call CloudBees CD/RO APIs.
+To use and integrate with Cloudbees CD/RO, you must
+create a connection configuration in Jenkins to store your Cloudbees CD/RO server information. Depending on the number of servers or environments you are integrating, you can create one or multiple connection configurations to connect with and call Cloudbees CD/RO APIs.
 
 To create and configure your connection:
 1. Login into your Jenkins instance and navigate to **Manage Jenkins** > **Configure System**.
-2. Under **Configurations**, find the **CloudBees CD** section and select **Add**. 
+2. Under **Configurations**, find the **Cloudbees CD** section and select **Add**. 
 3. Specify the following information for your configuration:
    - **Configuration Name:** Name for this configuration.
 
-   - **Server URL**: Your CloudBees CD/RO server URL. 
+   - **Server URL**: Your Cloudbees CD/RO server URL. 
 
-   - **REST API Version**: CloudBees CD/RO server REST API version.
+   - **REST API Version**: Cloudbees CD/RO server REST API version.
 4. Select **Save** in the Jenkins UI to confirm your configuration.
-5. If you are redirected to another page, navigate back to **Manage Jenkins > Configure System**, and under **CloudBees CD > Configurations**, find the configuration you just created.
+5. If you are redirected to another page, navigate back to **Manage Jenkins > Configure System**, and under **Cloudbees CD > Configurations**, find the configuration you just created.
 6. Add your **Credentials Type**:
-    -   **Username and Password**: CloudBees CD/RO username and password for your connection.
+    -   **Username and Password**: Cloudbees CD/RO username and password for your connection.
 
     - **Stored Credential**: Used to configure authentication via stored credentials, which can be a username/password or secret text that supports an SSO session ID token.
-    > **_TIP:_**  To configure a connection using an SSO session ID token, refer to [Configuring an SSO session ID token for CloudBees CD](#configuring-an-sso-session-id-token-for-cloudbees-cd).
+    > **_TIP:_**  To configure a connection using an SSO session ID token, refer to [Configuring an SSO session ID token for Cloudbees CD](#configuring-an-sso-session-id-token-for-cloudbees-cd).
 
-7. Both **Do not send build details to CloudBees CD** and **Override CloudBees CD SSL Validation Check** are **optional** settings. You can select their **?** icons and read the descriptions to decide if you want to use these features.   
+7. Both **Do not send build details to Cloudbees CD** and **Override Cloudbees CD SSL Validation Check** are **optional** settings. You can select their **?** icons and read the descriptions to decide if you want to use these features.   
 8. Select **Test Connection** to ensure your credential is working correctly. If you receive a ``Success`` message, your configuration is ready to use. If you receive an error code, ensure your **Server URL** is correct. If it is, typically there was an error in the credential configuration and the configuration should be reconfigured.
 
-## Configuring an SSO session ID token for CloudBees CD
-The CloudBees CD plugin allows you to authenticate actions using an SSO session ID token. Before starting:
-- You must have a generated CloudBees SSO session ID token. If you have not generated a CloudBees SSO session ID token, refer to [Generate an SSO session ID token](https://docs.cloudbees.com/docs/cloudbees-cd/latest/intro/sign-in-cd#_generate_a_sso_session_id_token) for help.
-- You must have already set up a **CloudBees CD** configuration and saved it to Jenkins. If not, follow the steps in [Connecting to your CloudBees CD server](#connecting-to-your-cloudbees-cd-server) until **Credentials Type**. 
+## Configuring an SSO session ID token for Cloudbees CD
+The Cloudbees CD plugin allows you to authenticate actions using an SSO session ID token. Before starting:
+- You must have a generated Cloudbees SSO session ID token. If you have not generated a Cloudbees SSO session ID token, refer to [Generate an SSO session ID token](https://docs.cloudbees.com/docs/cloudbees-cd/latest/intro/sign-in-cd#_generate_a_sso_session_id_token) for help.
+- You must have already set up a **Cloudbees CD** configuration and saved it to Jenkins. If not, follow the steps in [Connecting to your Cloudbees CD server](#connecting-to-your-cloudbees-cd-server) until **Credentials Type**. 
 
-The following steps describe how to configure a CloudBees SSO session ID token within a CloudBees CD configuration.
+The following steps describe how to configure a Cloudbees SSO session ID token within a Cloudbees CD configuration.
 
-1. Navigate to **Manage Jenkins** > **Configure System**. Under **CloudBees CD** > **Configurations**, find the configuration to which you want to add an SSO session ID token. 
+1. Navigate to **Manage Jenkins** > **Configure System**. Under **Cloudbees CD** > **Configurations**, find the configuration to which you want to add an SSO session ID token. 
 2. Under **Credentials Type**, select **Stored Credential**. A new entry field opens.
 3. For **Stored Credential**, select **Add** and **Jenkins**. A new window opens for the **Jenkins Credential Provider**.
 4. By default, the **Domain** field is set to *Global credentials (unrestricted)* and is unchangeable. 
 5. For **Kind**, select **Secret text**. 
 6. Select the **Scope** you want to use your token for. 
-7. In the **Secret** field, enter your CloudBees SSO session ID token. 
+7. In the **Secret** field, enter your Cloudbees SSO session ID token. 
 8. The **ID** field is **optional**. If you want to provide an **ID**, select the **?** icon and read the message to ensure you understand the purpose and requirements of this field.
 9. The **Description** field is **optional**. However, it is suggested to provide one to help you keep track of the token configuration in your **Credentials**  profile.
 
@@ -78,24 +78,24 @@ The following steps describe how to configure a CloudBees SSO session ID token w
 
 # Supported Post Build Actions
 
-The CloudBees CD plugin enables you to perform post-build actions for your Jenkins jobs. These actions can be executed separately or combined sequentially. 
+The Cloudbees CD plugin enables you to perform post-build actions for your Jenkins jobs. These actions can be executed separately or combined sequentially. 
 
 > **_NOTE:_** To manage **Post-build Actions**, navigate to your Jenkins job's **Configuration** > **Post-build Actions**. 
 
-## Calling CloudBees CD REST API
+## Calling Cloudbees CD REST API
 
-The CloudBees CD plugin allows you to make calls to CloudBees CD/RO's REST API for post-build actions and as pipeline steps. For more information on using the CloudBees CD/RO REST API, refer to [Use the CloudBees CD/RO RESTful API](https://docs.cloudbees.com/docs/cloudbees-cd-api-rest/latest/).  
+The Cloudbees CD plugin allows you to make calls to Cloudbees CD/RO's REST API for post-build actions and as pipeline steps. For more information on using the Cloudbees CD/RO REST API, refer to [Use the Cloudbees CD/RO RESTful API](https://docs.cloudbees.com/docs/cloudbees-cd-api-rest/latest/).  
 
-To configure calls to CloudBees CD/RO's REST API:
+To configure calls to Cloudbees CD/RO's REST API:
 1. Navigate to your job's **Configuration** > **Post-build Actions** menu.
 2. Select **Add post-build action**.
-3. In the filter field, enter `CloudBees CD - Call REST API`. 
+3. In the filter field, enter `Cloudbees CD - Call REST API`. 
 4. Complete the fields with your configuration details. Select the **?** icon to view field information in a new dialog.
     > **_IMPORTANT:_** For API parameters that include the phrase, "`request=<API-NAME>` must appear in your query string" in their description, you must include `?request=<API-NAME>` in the **Path URL** field. For example:
     >
     >* `/objects?request=sendReportingData`: Where `?` designates a query string, `request` and `sendReportingData` are required by the `POST object` API. 
     
-    > **_TIP:_** To reference CloudBees CD/RO REST API resources and descriptions, you can use CloudBees CD/RO's Swagger UI. To access the Swagger UI, navigate to `https://<cloudbees-cd-server_hostname>/rest/doc/v1.0/`, where `<cloudbees-cd-server_hostname>` is the host name or IP address of your CloudBees CD/RO server.
+    > **_TIP:_** To reference Cloudbees CD/RO REST API resources and descriptions, you can use Cloudbees CD/RO's Swagger UI. To access the Swagger UI, navigate to `https://<cloudbees-cd-server_hostname>/rest/doc/v1.0/`, where `<cloudbees-cd-server_hostname>` is the host name or IP address of your Cloudbees CD/RO server.
     >
     > For more information on the Swagger UI, refer to [Access the Swagger UI](https://docs.cloudbees.com/docs/cloudbees-cd-api-rest/latest/#_access_the_swagger_ui).
 
@@ -134,19 +134,19 @@ pipeline{
 }
 ```
 
-## Creating and deploying applications from Deployment Packages to CloudBees CD
+## Creating and deploying applications from Deployment Packages to Cloudbees CD
 
 Using deployment packages generated from your Jenkins CI builds, you can create and deploy Java, .NET, or any other
-application to any environment in CloudBees CD/RO. 
+application to any environment in Cloudbees CD/RO. 
 
 > **_IMPORTANT:_** To create and deploy applications from a deployment package, the deployment package must contain a JSON manifest file and the artifacts to deploy.
 > 
-> Sample `manifest.json` files can be found in the [CloudBees CD plug repo](https://github.com/electric-cloud/DeploymentPackageManager/tree/master/SampleManifests).
+> Sample `manifest.json` files can be found in the [Cloudbees CD plug repo](https://github.com/electric-cloud/DeploymentPackageManager/tree/master/SampleManifests).
 
 To set up this post-build action:
 1. Navigate to your job's **Configuration** > **Post-build Actions** menu.
 2. Select **Add post-build action**.
-3. In the filter field, enter `CloudBees CD - Create/Deploy Application from Deployment Package`.
+3. In the filter field, enter `Cloudbees CD - Create/Deploy Application from Deployment Package`.
 4. Complete the fields with your configuration details. Select the **?** icon to view field information in a new dialog.
 5. To apply the configuration to your job, select **Save** in the Jenkins UI.
 
@@ -158,14 +158,14 @@ node {
 }
 ```
 
-## Deploying applications using CloudBees CD
+## Deploying applications using Cloudbees CD
 
-The CloudBees CD plugin enables you to deploy applications.
+The Cloudbees CD plugin enables you to deploy applications.
 
 To set up this post-build action:
 1. Navigate to your job's **Configuration** > **Post-build Actions** menu.
 2. Select **Add post-build action**.
-3. In the filter field, enter `CloudBees CD - Deploy Application`.
+3. In the filter field, enter `Cloudbees CD - Deploy Application`.
 4. Complete the fields with your configuration details. Select the **?** icon to view field information in a new dialog.
 5. To apply the configuration to your job, select **Save** in the Jenkins UI.
 
@@ -176,14 +176,14 @@ node{
    cloudBeesFlowDeployApplication applicationName: 'DemoApplication', applicationProcessName: 'RunCommand', configuration: 'CdConfiguration', deployParameters: '{"runProcess":{"applicationName":"DemoApplication","applicationProcessName":"RunCommand","parameter":[{"actualParameterName":"Parameter1","value":"value1"},{"actualParameterName":"Parameter2","value":"value2"}]}}', environmentName: 'CdEnvironment', projectName: 'CloudBees'
 }
 ```
-## Publishing artifacts to CloudBees CD
+## Publishing artifacts to Cloudbees CD
 
-The CloudBees CD plugin allows you to publish application artifacts generated as part of your Jenkins CI jobs directly to CloudBees CD/RO. 
+The Cloudbees CD plugin allows you to publish application artifacts generated as part of your Jenkins CI jobs directly to Cloudbees CD/RO. 
 
 To set up this post-build action:
 1. Navigate to your job's **Configuration** > **Post-build Actions** menu.
 2. Select **Add post-build action**.
-3. In the filter field, enter `CloudBees CD - Publish Artifact`.
+3. In the filter field, enter `Cloudbees CD - Publish Artifact`.
 4. Complete the fields with your configuration details. Select the **?** icon to view field information in a new dialog.
 5. To apply the configuration to your job, select **Save** in the Jenkins UI.
 
@@ -195,14 +195,14 @@ node {
     cloudBeesFlowPublishArtifact artifactName: 'application:jpetstore', artifactVersion: '1.0', configuration: 'CdConfiguration', filePath: 'CdProject/target/jpetstore.war', repositoryName: 'default'
 }
 ```
-## Running pipelines in CloudBees CD
+## Running pipelines in Cloudbees CD
 
-The CloudBees plugin allows you to run pipelines in CloudBees CD.
+The Cloudbees plugin allows you to run pipelines in Cloudbees CD.
 
 To set up this post-build action:
 1. Navigate to your job's **Configuration** > **Post-build Actions** menu.
 2. Select **Add post-build action**.
-3. In the filter field, enter `CloudBees CD - Run Pipeline`.
+3. In the filter field, enter `Cloudbees CD - Run Pipeline`.
 4. Complete the fields with your configuration details. Select the **?** icon to view field information in a new dialog.
 5. To apply the configuration to your job, select **Save** in the Jenkins UI.
 
@@ -214,14 +214,14 @@ node{
 }
 ```
 
-## Running procedures in CloudBees CD
+## Running procedures in Cloudbees CD
 
-The CloudBees CD plugin allows you to run procedures in CloudBees CD.
+The Cloudbees CD plugin allows you to run procedures in Cloudbees CD.
 
 To set up this post-build action:
 1. Navigate to your job's **Configuration** > **Post-build Actions** menu.
 2. Select **Add post-build action**.
-3. In the filter field, enter `CloudBees CD - Run Procedure`.
+3. In the filter field, enter `Cloudbees CD - Run Procedure`.
 4. Complete the fields with your configuration details. Select the **?** icon to view field information in a new dialog.
 5. To apply the configuration to your job, select **Save** in the Jenkins UI.
 
@@ -264,14 +264,14 @@ script {
 }
 //...
 ```
-## Triggering releases in CloudBees CD
+## Triggering releases in Cloudbees CD
 
-This integration allows you to trigger a release in CloudBees CD/RO.
+This integration allows you to trigger a release in Cloudbees CD/RO.
 
 To set up this post-build action:
 1. Navigate to your job's **Configuration** > **Post-build Actions** menu.
 2. Select **Add post-build action**.
-3. In the filter field, enter `CloudBees CD - Trigger Release`.
+3. In the filter field, enter `Cloudbees CD - Trigger Release`.
 4. Complete the fields with your configuration details. Select the **?** icon to view field information in a new dialog.
 5. To apply the configuration to your job, select **Save** in the Jenkins UI.
 
@@ -283,11 +283,11 @@ node{
 }
 ```
 
-Details for this build are be attached to the Release Run (if supported by CloudBees CD/RO server).
+Details for this build are be attached to the Release Run (if supported by Cloudbees CD/RO server).
 
 # Known issues
-## Adding credentials to a new CloudBees CD configuration  
-[BEE-27725] When creating a new CloudBees CD configuration, you cannot add a new credential using the **Add** button.
+## Adding credentials to a new Cloudbees CD configuration  
+[BEE-27725] When creating a new Cloudbees CD configuration, you cannot add a new credential using the **Add** button.
 ### Workarounds
 You can use the following workarounds instead of the **Add** button to help you add a credential:
 - The **Add** button works for existing configurations. Create and save your configuration without the credential. You can then return to the configuration and add the credential using the **Add** button.
@@ -309,7 +309,7 @@ Starting 1.1.38 release notes are posted in Github [releases](https://github.com
 ## Version 1.1.34 (January 26, 2024)
 
 - Fixed issue where *Run Procedure* failed if configured to run with parameters. 
-- Improved tool tips and documentation for *Calling CloudBees CD REST API* procedure.
+- Improved tool tips and documentation for *Calling Cloudbees CD REST API* procedure.
 
 ## Version 1.1.33 (October 18, 2023)
 
@@ -328,7 +328,7 @@ Starting 1.1.38 release notes are posted in Github [releases](https://github.com
 
 ## Version 1.1.31 (February 14, 2023)
 
-- Added CloudBees CD/RO version dependencies section
+- Added Cloudbees CD/RO version dependencies section
 - Fixed configuration as code issue with credentials ID.
 - Updated connection configurations to support SSO.
 
@@ -342,7 +342,7 @@ Starting 1.1.38 release notes are posted in Github [releases](https://github.com
 
 ## Version 1.1.28 (November 15, 2022)
 
-- Updated the plugin global configuration to support using stored credentials. *Username and password* or *Secret text (token)* can be used for connecting to CloudBees CD.
+- Updated the plugin global configuration to support using stored credentials. *Username and password* or *Secret text (token)* can be used for connecting to Cloudbees CD.
 - Added support for Cloudbees CD tokens, which now can be configured default stored credentials (secret text) or to override configurations.
 - Improved handling of override credentials.
 - Fixed handling of stages in **Trigger Release**.
@@ -351,7 +351,7 @@ Starting 1.1.38 release notes are posted in Github [releases](https://github.com
 
 - Added support of folder credentials which now can be used within override credentials functionality.
 - Fixed **Upload Artifact** when using agent.
-- Improved integration of CloudBees CI and CD.
+- Improved integration of Cloudbees CI and CD.
 
 ## Version 1.1.21 (March 12, 2021)
 
@@ -376,11 +376,11 @@ Starting 1.1.38 release notes are posted in Github [releases](https://github.com
 
 - Updated **Publish Artifact** with **Relative Workspace** parameter.
 - **Updated Run And Wait** parameter **checkInterval** with *minimum value*.
-- Updated **Depend on CD job/pipeline outcome** functionality by association of CloudBees CD job/pipeline outcome _Warning_ with CloudBees CI build result _Unstable_.
+- Updated **Depend on CD job/pipeline outcome** functionality by association of Cloudbees CD job/pipeline outcome _Warning_ with Cloudbees CI build result _Unstable_.
 - Updated build summary links for **Run Pipeline**, **Publish Artifact**, **Trigger Release**.
 - Fixed snippet generator UI for pipeline steps with extra parameters, including **Run Procedure**, **Trigger Release**, **Run Pipeline**, **Deploy Application**).
 - Event-based build watchers were improved and can now send build information after builds are finished.
-- CloudBees CD **Multibranch Pipelines** support has been improved.
+- Cloudbees CD **Multibranch Pipelines** support has been improved.
 - Bug fixes and improvements.
 
 ## Version 1.1.17 (July 17, 2020)
@@ -423,11 +423,11 @@ Starting 1.1.38 release notes are posted in Github [releases](https://github.com
     - **Run Pipeline** now attaches CI Build Data to the triggered pipeline run.
     - **Trigger Release** now attaches CI Build Data to the triggered release pipeline run.
 
-- Improved integration with CloudBees CD:
+- Improved integration with Cloudbees CD:
     - CI Build Data infrastructure has been created.
-    - Created event-based watchers to send build data to CloudBees CD automatically if build is triggered by CloudBees CD.
+    - Created event-based watchers to send build data to Cloudbees CD automatically if build is triggered by Cloudbees CD.
 
-- Renamed from "CloudBees Flow" to "CloudBees CD".
+- Renamed from "Cloudbees Flow" to "Cloudbees CD".
 
 ## Version 1.1.14 (May 6, 2020)
 
@@ -436,7 +436,7 @@ Starting 1.1.38 release notes are posted in Github [releases](https://github.com
 
 ## Version 1.1.13 (Apr 21, 2020)
 
-- All Post Build Actions can now connect to CloudBees Flow as a user other than the one mentioned in the `electricflow` Plugin configuration, under **Manage Jenkins**.  These credentials which are used to override the connection credential at the level of the PBA only supports global credentials at this time.
+- All Post Build Actions can now connect to Cloudbees Flow as a user other than the one mentioned in the `electricflow` Plugin configuration, under **Manage Jenkins**.  These credentials which are used to override the connection credential at the level of the PBA only supports global credentials at this time.
 - Fixed parameters collision for pipelines with the same name in the **Trigger Release** and  **Run Pipeline** Post Build Actions.
 - Fixed corrupted artifact uploading in the **Publish Artifact** Post Build Action.
 - Updated plugin dependencies.
@@ -447,33 +447,33 @@ Migrated plugin documentation from Wiki to GitHub.
 
 ## Version 1.1.11 (Dec 11, 2019)
 
-Updated CloudBees Flow - **Publish Artifact**:
+Updated Cloudbees Flow - **Publish Artifact**:
 - Added pipeline compatibility.
 - Fixed support of running on agents.
 
-- Updated CloudBees Flow - **Create and Deploy Application from Deployment Package**:
+- Updated Cloudbees Flow - **Create and Deploy Application from Deployment Package**:
     - Added pipeline compatibility.
     - Fixed support of running on agents.
-    - Added link to CloudBees Flow job within summary of a build.
+    - Added link to Cloudbees Flow job within summary of a build.
 
 - Added pipeline function aliases for all post build actions.
 
 - Added expand environment variable functionality for the following post build actions:
-    - CloudBees Flow - **Call REST API**
-    - CloudBees Flow - **Run Procedure**
-    - CloudBees Flow - **Deploy Application**
+    - Cloudbees Flow - **Call REST API**
+    - Cloudbees Flow - **Run Procedure**
+    - Cloudbees Flow - **Deploy Application**
 
 - Added a sample [Jenkinsfile](https://github.com/jenkinsci/electricflow-plugin/blob/master/Jenkinsfile) to the plugin repository.
 
 ## Version 1.1.10 (Sep 26, 2019)
 
-- Updated **CloudBees Flow - Call REST API** related functionality:
+- Updated **Cloudbees Flow - Call REST API** related functionality:
 
-    -   Added support for a new workflow step, **CloudBees Flow - Call REST
+    -   Added support for a new workflow step, **Cloudbees Flow - Call REST
         API**, which is based on the same functionality as corresponded post
         build action. Additionally, a snippet generator UI is available for the new workflow
         step.
-    -   Result of calling CloudBees Flow REST API (JSON output) now can be
+    -   Result of calling Cloudbees Flow REST API (JSON output) now can be
         stored within environment variables available within builds. They can
         also be returned by the new workflow step within scripted pipelines.
     -   Fixed URL on summary page of **Call REST API** jobs.
@@ -486,7 +486,7 @@ Updated CloudBees Flow - **Publish Artifact**:
 
 ## Version 1.1.8 (Jun 12, 2019)
 
--   Re-branding: renaming from "Electric Flow" to "CloudBees Flow"
+-   Re-branding: renaming from "Electric Flow" to "Cloudbees Flow"
 
 ## Version 1.1.7 (Jun 11, 2019)
 
