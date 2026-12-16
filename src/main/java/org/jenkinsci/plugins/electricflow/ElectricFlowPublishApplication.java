@@ -209,7 +209,7 @@ public class ElectricFlowPublishApplication extends Recorder implements SimpleBu
                 int checkInterval = runAndWaitOption.getCheckInterval();
 
                 logger.println(
-                        "Waiting till CloudBees CD job is completed, checking every " + checkInterval + " seconds");
+                        "Waiting till Cloudbees CD job is completed, checking every " + checkInterval + " seconds");
 
                 String jobId = JSONObject.fromObject(deployResponse).getString("jobId");
                 GetJobStatusResponseData responseData;
@@ -308,7 +308,7 @@ public class ElectricFlowPublishApplication extends Recorder implements SimpleBu
         String url = efClient.getElectricFlowUrl() + "/flow/#applications";
         String jobId = JSONObject.fromObject(deployResponse).getString("jobId");
         String jobUrl = efClient.getElectricFlowUrl() + "/commander/link/jobDetails/jobs/" + jobId;
-        String summaryText = "<h3>CloudBees CD Create/Deploy Application from Deployment Package</h3>"
+        String summaryText = "<h3>Cloudbees CD Create/Deploy Application from Deployment Package</h3>"
                 + "<table cellspacing=\"2\" cellpadding=\"4\"> \n"
                 + "  <tr>\n"
                 + "    <td>Application URL:</td>\n"
@@ -319,7 +319,7 @@ public class ElectricFlowPublishApplication extends Recorder implements SimpleBu
                 + "</a></td>   \n"
                 + "  </tr>\n"
                 + "  <tr>\n"
-                + "    <td>CloudBees CD Job:</td>\n"
+                + "    <td>Cloudbees CD Job:</td>\n"
                 + "    <td><a href='"
                 + HtmlUtils.encodeForHtml(jobUrl)
                 + "'>link to createApplicationFromDeploymentPackage job</a></td>   \n"
@@ -462,7 +462,7 @@ public class ElectricFlowPublishApplication extends Recorder implements SimpleBu
          */
         @Override
         public String getDisplayName() {
-            return "CloudBees CD - Create/Deploy Application from Deployment Package";
+            return "Cloudbees CD - Create/Deploy Application from Deployment Package";
         }
 
         @Override

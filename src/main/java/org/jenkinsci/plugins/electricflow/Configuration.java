@@ -140,7 +140,7 @@ public class Configuration extends AbstractDescribableImpl<Configuration> {
                 return FormValidation.ok();
             }
 
-            return Utils.validateValueOnEmpty(value, "CloudBees CD api version");
+            return Utils.validateValueOnEmpty(value, "Cloudbees CD api version");
         }
 
         public FormValidation doCheckElectricFlowPassword(@QueryParameter String value) {
@@ -148,7 +148,7 @@ public class Configuration extends AbstractDescribableImpl<Configuration> {
                 return FormValidation.ok();
             }
 
-            return Utils.validateValueOnEmpty(value, "CloudBees CD password");
+            return Utils.validateValueOnEmpty(value, "Cloudbees CD password");
         }
 
         public FormValidation doCheckElectricFlowUrl(@QueryParameter String value) {
@@ -156,7 +156,7 @@ public class Configuration extends AbstractDescribableImpl<Configuration> {
                 return FormValidation.ok();
             }
 
-            return Utils.validateValueOnEmpty(value, "CloudBees CD Url");
+            return Utils.validateValueOnEmpty(value, "Cloudbees CD Url");
         }
 
         public FormValidation doCheckElectricFlowUser(@QueryParameter String value) {
@@ -164,7 +164,7 @@ public class Configuration extends AbstractDescribableImpl<Configuration> {
                 return FormValidation.ok();
             }
 
-            return Utils.validateValueOnEmpty(value, "CloudBees CD user");
+            return Utils.validateValueOnEmpty(value, "Cloudbees CD user");
         }
 
         public ListBoxModel doFillElectricFlowApiVersionItems() {
@@ -232,9 +232,9 @@ public class Configuration extends AbstractDescribableImpl<Configuration> {
                 efClient.testConnection();
                 return FormValidation.ok("Success");
             } catch (Exception e) {
-                log.warn("Wrong configuration - connection to CloudBees CD server failed", e);
+                log.warn("Wrong configuration - connection to Cloudbees CD server failed", e);
                 return FormValidation.error(
-                        "Wrong configuration - connection to CloudBees CD server failed. Error message: "
+                        "Wrong configuration - connection to Cloudbees CD server failed. Error message: "
                                 + e.getMessage());
             }
         }

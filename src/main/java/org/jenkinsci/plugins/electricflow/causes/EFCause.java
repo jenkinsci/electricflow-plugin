@@ -20,7 +20,7 @@ public class EFCause extends hudson.model.Cause {
     @Exported
     public String stageName = "";
 
-    final String LAUNCHED_BY_CD_TEXT = "Launched by CloudBees CD";
+    final String LAUNCHED_BY_CD_TEXT = "Launched by Cloudbees CD";
     // @Exported
     public String getFlowRuntimeId() {
         return flowRuntimeId;
@@ -66,7 +66,7 @@ public class EFCause extends hudson.model.Cause {
 
     @Override
     public String getShortDescription() {
-        return "CloudBees CD Triggered this build";
+        return "Cloudbees CD Triggered this build";
     }
 
     public String getLaunchedByText() {

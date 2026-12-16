@@ -35,7 +35,7 @@ public class ElectricFlowClientFactory {
         Configuration config = Utils.getConfigurationByName(configurationName);
 
         if (config == null) {
-            throw new RuntimeException("Cannot find CloudBees CD configuration " + configurationName);
+            throw new RuntimeException("Cannot find Cloudbees CD configuration " + configurationName);
         }
 
         String electricFlowUrl = config.getElectricFlowUrl();

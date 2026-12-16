@@ -240,7 +240,7 @@ public class ElectricFlowUploadArtifactPublisher extends Recorder implements Sim
     private String getSummaryHtml(
             String newArtifactVersion, String repository, String efUrl, String efArtifactAllVersionsUrl) {
 
-        return "<h3>CloudBees CD Publish Artifact</h3>"
+        return "<h3>Cloudbees CD Publish Artifact</h3>"
                 + "<table cellspacing=\"2\" cellpadding=\"4\">\n"
                 + "  <tr>\n"
                 + "    <td>Artifact URL:</td>\n"
@@ -388,7 +388,7 @@ public class ElectricFlowUploadArtifactPublisher extends Recorder implements Sim
          */
         @Override
         public String getDisplayName() {
-            return "CloudBees CD - Publish Artifact";
+            return "Cloudbees CD - Publish Artifact";
         }
 
         @Override

@@ -156,7 +156,7 @@ public class ElectricFlowDeployApplication extends Recorder implements SimpleBui
                 int checkInterval = runAndWaitOption.getCheckInterval();
 
                 logger.println(
-                        "Waiting till CloudBees CD job is completed, checking every " + checkInterval + " seconds");
+                        "Waiting till Cloudbees CD job is completed, checking every " + checkInterval + " seconds");
 
                 String jobId = JSONObject.fromObject(result).getString("jobId");
                 GetJobStatusResponseData responseData;
@@ -336,7 +336,7 @@ public class ElectricFlowDeployApplication extends Recorder implements SimpleBui
                 + "/"
                 + jobId
                 + "/runningProcess";
-        String summaryText = "<h3>CloudBees CD Deploy Application</h3>"
+        String summaryText = "<h3>Cloudbees CD Deploy Application</h3>"
                 + "<table cellspacing=\"2\" cellpadding=\"4\"> \n"
                 + "  <tr>\n"
                 + "    <td>Application Name:</td>\n"
@@ -661,7 +661,7 @@ public class ElectricFlowDeployApplication extends Recorder implements SimpleBui
                 } else {
                     selectItemValidationWrapper = new SelectItemValidationWrapper(
                             FieldValidationStatus.ERROR,
-                            "Error when fetching set of deploy parameters. Connection to CloudBees CD Server Failed. Please fix connection information and reload this page.",
+                            "Error when fetching set of deploy parameters. Connection to Cloudbees CD Server Failed. Please fix connection information and reload this page.",
                             "{}");
                 }
                 m.add(selectItemValidationWrapper.getJsonStr());
@@ -744,7 +744,7 @@ public class ElectricFlowDeployApplication extends Recorder implements SimpleBui
 
         @Override
         public String getDisplayName() {
-            return "CloudBees CD - Deploy Application";
+            return "Cloudbees CD - Deploy Application";
         }
 
         @Override

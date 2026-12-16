@@ -23,7 +23,7 @@ import org.jenkinsci.plugins.electricflow.ui.HtmlUtils;
 public class CallRestApiUtils {
 
     public static String getDisplayName() {
-        return "CloudBees CD - Call REST API";
+        return "Cloudbees CD - Call REST API";
     }
 
     public static String getFunctionName() {
@@ -75,7 +75,7 @@ public class CallRestApiUtils {
         urlPath = urlPath.startsWith("/") ? urlPath : "/" + urlPath;
         String url = efClient.getElectricFlowUrl() + configuration.getElectricFlowApiVersion() + urlPath;
 
-        String summaryText = "<h3>CloudBees CD Generic REST API</h3>"
+        String summaryText = "<h3>Cloudbees CD Generic REST API</h3>"
                 + "<table cellspacing=\"2\" cellpadding=\"4\"> \n"
                 + "  <tr>\n"
                 + "    <td style='width:20%;'>URL Path:</td>\n"
